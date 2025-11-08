@@ -1,0 +1,51 @@
+body{
+    background-color: #FFF8F0; 
+    color: #333333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Vedana, sans-serif;
+}
+
+h2,h3{
+    color: #3e2723;
+}
+
+.navbar {
+    background-color: #6EBF8B;
+}
+
+.navbar-brand, .nav-link{
+   color: #FFFFFF !important;
+}
+
+.nav-link:hover{
+    color: #F4A261 !important;
+}
+
+.blog-card{
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+}
+
+.blog-title{
+    color: #2C6E49;
+}
+
+.read-more{
+    color: #6EBF8B;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.read-more:hover{
+    color: #4C9A6E;
+}
+
+footer{
+    background-color: #6EBF8B;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 3rem;
+}

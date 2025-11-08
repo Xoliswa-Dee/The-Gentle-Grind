@@ -48,6 +48,47 @@ app.get("/posts/:postTitle", (req, res) => {
   }
 });
 
+// Edit Post Page
+app.get("/edit/:postTitle", (req, res) => {
+  const requestedTitle = req.params.postTitle.toLowerCase();
+
+  const foundPost = posts.find(post =>
+    post.title.replace(/\s+/g, '-').toLowerCase() === requestedTitle
+  );
+
+  if (foundPost) {
+    res.render("edit-post", { post: foundPost });
+  } else {
+    res.status(404).send("Post not found");
+  }
+});
+
+// Handle Post Edit Submission
+app.post("/edit/:postTitle", (req, res) => {
+  const { originalTitle, title, content } = req.body;
+
+  const postIndex = posts.findIndex(post =>
+    post.title.replace(/\s+/g, '-').toLowerCase() === originalTitle.replace(/\s+/g, '-').toLowerCase()
+  );
+
+  if (postIndex !== -1) {
+    posts[postIndex] = { title, content }; // update post
+    res.redirect("/"); // go back to home page
+  } else {
+    res.status(404).send("Post not found");
+  }
+});
+
+//Delete a Post
+app.post("/delete/:postTitle", (req, res) => {
+  const requestedTitle = req.params.postTitle.toLowerCase();
+
+  posts = posts.filter(post =>
+    post.title.replace(/\s+/g, '-').toLowerCase() !== requestedTitle
+  );
+
+  res.redirect("/");
+});
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);

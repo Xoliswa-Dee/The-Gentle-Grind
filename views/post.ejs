@@ -3,7 +3,14 @@
 <div class="container my-5">
   <h2 class="mb-3"><%= post.title %></h2>
   <p><%= post.content %></p>
-  <a href="/" class="btn btn-outline-dark mt-3">← Back to Home</a>
+
+  <div class="mt-4 d-flex gap-2">
+    <a href="/" class="btn btn-outline-dark">← Back to Home</a>
+    <a href="/edit/<%= post.title.replace(/\s+/g, '-').toLowerCase() %>" class="btn btn-outline-success">✏️ Edit Post</a>
+    <form action="/delete/<%= post.title.replace(/\s+/g, '-').toLowerCase() %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this post?')" style="display:inline;">
+      <button type="submit" class="btn btn-outline-danger">🗑️ Delete</button>
+    </form>
+  </div>
 </div>
 
 <%- include("partials/footer") %>

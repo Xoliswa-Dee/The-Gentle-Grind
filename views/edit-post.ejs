@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="mt-5">
+  <h2>Edit Post</h2>
+
+  <form action="/edit/<%= post.title.replace(/\s+/g, '-').toLowerCase() %>" method="POST">
+    <!-- Hidden input to keep the original title for identification -->
+    <input type="hidden" name="originalTitle" value="<%= post.title %>">
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input type="text" class="form-control" id="title" name="title" value="<%= post.title %>" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="content" class="form-label">Content</label>
+      <textarea class="form-control" id="content" name="content" rows="8" required><%= post.content %></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a href="/" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>
+
+<%- include('partials/footer') %>
